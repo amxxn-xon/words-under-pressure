@@ -64,7 +64,6 @@ APPLY_HAND_CHECK=1 python crisis_talk_classifier.py
 This moves the 5 onsets I marked differently and writes everything to `outputs_handcheck/`. The best model's PR-AUC goes from 0.74 to 0.75, so the results don't depend on those few labels.
 
 ## Main results
-
 | Model (tested on unseen flights) | PR-AUC |
 | --- | --- |
 | Random guess | 0.49 |
