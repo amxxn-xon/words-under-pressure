@@ -1,0 +1,7 @@
+# Libraries the project needs (the versions I ran it with)
+pandas>=3.0
+numpy>=2.0
+scikit-learn>=1.5
+scipy>=1.11
+matplotlib>=3.8
+wordfreq>=3.0

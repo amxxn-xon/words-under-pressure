@@ -1,0 +1,22 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run the whole project",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/crisis_talk_classifier.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Rerun with my hand-checked onsets",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/crisis_talk_classifier.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "env": { "APPLY_HAND_CHECK": "1" }
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+ "checked": 15,
+ "judged": 11,
+ "unsure": 4,
+ "agree": 6,
+ "moved": 5,
+ "within_2": 10,
+ "later": 4,
+ "earlier": 1,
+ "mean_abs_offset": 1.18,
+ "applied": false
+}

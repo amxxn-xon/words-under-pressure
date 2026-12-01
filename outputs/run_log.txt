@@ -1,0 +1,156 @@
+
+================ DATASET ================
+
+Rows in the published file: 21626
+Accident flights: 172
+Speech turns (all speakers): 19393
+Crew speech turns: 15137 in 161 flights
+Crew turns that raise a hazard: 1507
+
+================ CRISIS ONSET ================
+
+Flights with an onset: 149
+Hand check: 15 flights, 11 judged | rule exact in 6 | within 2 turns in 10 | unclear 4 | onsets moved in this run: False
+Flights where the crew never saw it coming (UNAWARE): 12
+Onset position (share of the transcript): median 0.37 | quartiles [0.11, 0.7]
+For comparison, the first hazard of any kind comes a median 0.15 of the way in
+
+================ FLIGHTS USED ================
+
+Usable flights (>= 10 crew turns before and after the onset, final 10 turns left out): 51
+
+================ DATASET FOR MACHINE LEARNING ================
+
+Blocks of 10 crew turns: 808 from 51 flights
+NORMAL blocks: 414 | CRISIS blocks: 394
+
+================ WITHIN-FLIGHT CHANGE (CRISIS minus NORMAL) ================
+
+       feature lemma_lock_predicts  normal_mean  crisis_mean  median_change  flights_up  p_wilcoxon
+     frequency                   +        5.425        5.517          0.004       0.529       0.202
+    repetition                   +        0.144        0.155          0.009       0.549       0.325
+        hedges                   -        0.008        0.008          0.000       0.412       0.964
+     questions                   ?        0.105        0.114          0.000       0.490       0.414
+     diversity                   -        0.922        0.902         -0.013       0.333       0.017
+words_per_turn                   -        6.219        6.106          0.350       0.529       0.866
+  broken_turns                   +        0.064        0.071          0.000       0.451       0.353
+       fillers                   +        0.012        0.016          0.002       0.569       0.105
+  exclamations                   +        0.020        0.048          0.000       0.235       0.053
+    expletives                   +        0.001        0.006          0.000       0.235       0.149
+   phraseology                   ?        0.067        0.045         -0.010       0.373       0.063
+
+================ MODEL PERFORMANCE (leave-flight-out, 5 folds) ================
+
+                               Model  Accuracy  Precision  Recall    F1  PR_AUC
+                Random guess (floor)     0.510      0.497   0.487 0.492   0.492
+      Logistic Regression (baseline)     0.520      0.509   0.442 0.473   0.526
+                       Random Forest     0.568      0.557   0.561 0.559   0.587
+TF-IDF + Logistic Regression (words)     0.692      0.694   0.657 0.675   0.742
+        TF-IDF + Naive Bayes (words)     0.625      0.628   0.566 0.595   0.676
+
+================ NO-CHEAT TEST ================
+
+No-cheat blocks: 752 | NORMAL 406 | CRISIS 346
+                               Model  Accuracy  Precision  Recall    F1  PR_AUC
+                Random guess (floor)     0.513      0.469   0.431 0.449   0.464
+      Logistic Regression (baseline)     0.525      0.482   0.428 0.453   0.477
+                       Random Forest     0.528      0.487   0.500 0.494   0.494
+TF-IDF + Logistic Regression (words)     0.613      0.580   0.575 0.578   0.652
+
+For comparison, the first design used blocks of 5 crew turns:
+  5-turn blocks, Logistic Regression (baseline): F1 0.441 | PR-AUC 0.473
+  5-turn blocks, Random Forest: F1 0.499 | PR-AUC 0.493
+
+Words the no-cheat TF-IDF model leans on most:
+  CRISIS: we, got, ok, the, ah, yes, rear, are, down, number, okay, push, we re, overspeed, going
+  NORMAL: forty, yea, here, good, two, takeoff, set, this, kay, way, up, thirteen fifty, check, just, and
+
+================ LOGISTIC REGRESSION COEFFICIENTS (standardised) ================
+
+       Feature  Coefficient
+     diversity       -0.330
+    expletives        0.324
+  broken_turns        0.268
+    repetition       -0.238
+     frequency        0.226
+  exclamations        0.212
+   phraseology       -0.095
+words_per_turn        0.081
+     questions        0.061
+       fillers        0.058
+        hedges        0.035
+Positive = pushes towards CRISIS; negative = pushes towards NORMAL
+
+================ RANDOM FOREST FEATURE IMPORTANCE ================
+
+       Feature  Importance
+     frequency       0.213
+   phraseology       0.139
+     diversity       0.128
+    repetition       0.111
+words_per_turn       0.110
+       fillers       0.088
+        hedges       0.061
+     questions       0.054
+  broken_turns       0.045
+    expletives       0.030
+  exclamations       0.020
+
+================ FORWARD SELECTION (which cues matter, in order) ================
+
+ step          added  PR_AUC
+    1   exclamations   0.527
+    2      questions   0.550
+    3     expletives   0.575
+    4         hedges   0.573
+    5      diversity   0.564
+    6      frequency   0.565
+    7    phraseology   0.562
+    8        fillers   0.553
+    9   broken_turns   0.543
+   10     repetition   0.539
+   11 words_per_turn   0.526
+
+================ K-MEANS (k = 2) WITHOUT LABELS ================
+
+phase    CRISIS  NORMAL
+cluster                
+0            97     128
+1           297     286
+Adjusted Rand index (0 = chance, 1 = perfect match with phases): 0.002
+Variance explained by 2 components: 0.357
+
+================ ERROR ANALYSIS (Logistic Regression baseline) ================
+
+Confusion matrix [rows = true NORMAL, CRISIS; columns = predicted]:
+[[246 168]
+ [220 174]]
+Accuracy by distance from the onset:
+                   mean  size
+turns_from_onset             
+30+ before        0.581   322
+10-30 before      0.648    88
+0-10 before       0.500     4
+0-10 after        0.529    51
+10-30 after       0.453    64
+30+ after         0.423   279
+Per-flight accuracy: median 0.571 | worst five: {77: 0.0, 99: 0.05, 35: 0.07, 98: 0.14, 54: 0.18}
+Confusion matrix, best model (TF-IDF words) [rows = true NORMAL, CRISIS; columns = predicted]:
+[[300 114]
+ [135 259]]
+
+================ UNAWARE FLIGHTS ================
+
+Blocks: 19 | share flagged as CRISIS: 0.263
+For comparison, NORMAL blocks flagged in accident flights: 0.406
+
+================ MONTE CARLO SIMULATED AIRLINE ================
+
+Per-block false-alarm rate: 0.275 | per-block hit rate: 0.657
+emergency_rate  false_alarms_per_1000_flights  emergencies_caught  alarms_that_are_real
+    1 in 1,000                        317.185                 1.0                0.0032
+   1 in 10,000                        317.650                 1.0                0.0003
+
+================ DONE ================
+
+Figures saved in outputs/figures

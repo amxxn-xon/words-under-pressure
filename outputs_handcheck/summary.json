@@ -1,0 +1,146 @@
+{
+ "rows": 21626,
+ "flights": 172,
+ "speech_turns": 19393,
+ "crew_turns": 15137,
+ "crew_flights": 161,
+ "hazard_turns": 1507,
+ "onset_flights": 149,
+ "unaware_flights": 12,
+ "onset_median_share": 0.37,
+ "usable_flights": 51,
+ "blocks": 808,
+ "hand_check": {
+  "checked": 15,
+  "judged": 11,
+  "unsure": 4,
+  "agree": 6,
+  "moved": 5,
+  "within_2": 10,
+  "later": 4,
+  "earlier": 1,
+  "mean_abs_offset": 1.18,
+  "applied": true
+ },
+ "normal_blocks": 413,
+ "crisis_blocks": 395,
+ "nocheat_blocks": 752,
+ "confusion": [
+  [
+   250,
+   163
+  ],
+  [
+   229,
+   166
+  ]
+ ],
+ "unaware_blocks": 19,
+ "unaware_flagged": 0.263,
+ "normal_flagged": 0.395,
+ "kmeans_ari": 0.003,
+ "pca_var": 0.359,
+ "by_distance": {
+  "30+ before": [
+   0.589,
+   321
+  ],
+  "10-30 before": [
+   0.67,
+   88
+  ],
+  "0-10 before": [
+   0.5,
+   4
+  ],
+  "0-10 after": [
+   0.529,
+   51
+  ],
+  "10-30 after": [
+   0.438,
+   64
+  ],
+  "30+ after": [
+   0.396,
+   280
+  ]
+ },
+ "confusion_best": [
+  [
+   298,
+   115
+  ],
+  [
+   135,
+   260
+  ]
+ ],
+ "nocheat_words_crisis": [
+  "we",
+  "got",
+  "the",
+  "ok",
+  "ah",
+  "yes",
+  "rear",
+  "are",
+  "down",
+  "number",
+  "okay",
+  "push",
+  "we re",
+  "speed",
+  "overspeed"
+ ],
+ "nocheat_words_normal": [
+  "forty",
+  "yea",
+  "here",
+  "good",
+  "two",
+  "takeoff",
+  "set",
+  "this",
+  "kay",
+  "way",
+  "up",
+  "thirteen fifty",
+  "check",
+  "and",
+  "just"
+ ],
+ "monte_carlo": [
+  {
+   "emergency_rate": "1 in 1,000",
+   "false_alarms_per_1000_flights": 320.96,
+   "emergencies_caught": 1.0,
+   "alarms_that_are_real": 0.0030643956055936934
+  },
+  {
+   "emergency_rate": "1 in 10,000",
+   "false_alarms_per_1000_flights": 326.06500000000005,
+   "emergencies_caught": 1.0,
+   "alarms_that_are_real": 0.0003067429199200488
+  }
+ ],
+ "first_hazard_median_share": 0.15,
+ "decades": {
+  "1960": 10,
+  "1970": 16,
+  "1980": 26,
+  "1990": 65,
+  "2000": 43,
+  "2010": 9
+ },
+ "kmeans_crosstab": {
+  "0": {
+   "CRISIS": 306,
+   "NORMAL": 290
+  },
+  "1": {
+   "CRISIS": 89,
+   "NORMAL": 123
+  }
+ }
+}
